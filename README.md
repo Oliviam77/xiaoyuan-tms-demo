@@ -1,3 +1,7 @@
+> **👉 在线预览：https://oliviam77.github.io/xiaoyuan-tms-demo/**
+>
+> 仓库里保存的是源码，GitHub 不会执行仓库里的 HTML；要看能点能填的原型，请打开上面这个链接。
+
 # 虾远 TMS 原型（可交互演示）
 
 单文件 HTML 原型，打开 `index.html` 即可运行，**无需构建、无需后端**。数据全部来自内置 mock 层，演示用（已脱敏）。
