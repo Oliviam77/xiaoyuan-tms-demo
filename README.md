@@ -19,7 +19,7 @@ python -m http.server 8000
 
 ## 目录里有什么
 
-这个项目把 23 个页面打包进了**一个** `index.html`：
+这个项目把 25 个页面打包进了**一个** `index.html`：
 
 | 位置 | 说明 |
 |---|---|
@@ -38,6 +38,8 @@ python -m http.server 8000
 - `peer/staff.html` — 同行预报与集包（员工端）
 - `peer/manual.html` — 手动预报（员工端）
 - `peer/import.html` — Excel 批量导入（员工端）
+- `tools/carrier-contacts.html` — 承运商联系电话
+- `tools/outbound-plan.html` — 出库计划（海运/铁路/特快空运/经济空运/卡航）
 - `agents/`、`admins/`、`search/` — 代理商、管理员、查询类页面
 
 ## 数据说明
