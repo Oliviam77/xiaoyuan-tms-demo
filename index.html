@@ -146,7 +146,7 @@
     pendingView = view || '';
     if (picker) picker.value = page.file;
     stage.srcdoc = build(page);
-    if (push !== false) { try { history.replaceState(null, '', '#' + encodeURIComponent(page.file)); } catch (e) {} }
+    if (push !== false) { try { history.replaceState(null, '', '#' + encodeURIComponent(page.file) + (view ? '?view=' + encodeURIComponent(view) : '')); } catch (e) {} }
   }
 
   if (picker) picker.addEventListener('change', function () { show(picker.value); });
@@ -179,8 +179,11 @@
     if (hit) show(hit.file, true, navView);
   });
 
-  var init = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
-  show(B.pages.filter(function (p) { return p.file === init; })[0] ? init : B.pages[0].file, false);
+  var initRaw = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+  var initFile = initRaw.split('?')[0];
+  var initView = '';
+  try { var iq = initRaw.split('?')[1]; if (iq) initView = new URLSearchParams(iq).get('view') || ''; } catch (e) {}
+  show(B.pages.filter(function (p) { return p.file === initFile; })[0] ? initFile : B.pages[0].file, false, initView);
 })();
 </script>
 </body>
