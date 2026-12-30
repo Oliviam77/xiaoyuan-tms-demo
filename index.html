@@ -166,7 +166,7 @@
         }
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = f.name || 'export.xlsx';
+        a.download = /\.xlsx$/i.test(f.name || '') ? f.name : String(f.name || 'export').replace(/\.csv$/i, '') + '.xlsx';
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 1500);
